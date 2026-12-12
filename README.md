@@ -5,10 +5,12 @@ macOS (Apple Silicon) setup: zsh + oh-my-zsh, a global [mise](https://mise.jdx.d
 | File | Goes to | Purpose |
 | --- | --- | --- |
 | `.zshrc` | `~/.zshrc` | oh-my-zsh, mise activation, direnv hook, fzf keybindings, zoxide, atuin, Starship, eza aliases, zsh plugins |
-| `.gitconfig` | `~/.gitconfig` | identity, `gh` as HTTPS credential helper |
+| `.gitconfig` | `~/.gitconfig` | identity, `gh` credential helper, GPG signing, tuned defaults, aliases |
 | `.config/mise/config.toml` | `~/.config/mise/config.toml` | global tools: node, python, uv, pnpm, opentofu, gh, bun, go, LSPs, linters |
-| `.zprofile` | `~/.zprofile` | OrbStack shell integration (added by OrbStack) |
-| `Brewfile` | (used in place) | fonts, apps, OrbStack, zsh plugins, btop, eza, watchexec |
+| `.zprofile` | `~/.zprofile` | Homebrew shellenv (Homebrew first in PATH), OrbStack shell integration |
+| `.config/git/ignore` | `~/.config/git/ignore` | global gitignore (macOS/editor junk, .direnv) |
+| `.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | pinentry-mac, passphrase cache TTLs |
+| `Brewfile` | (used in place) | fonts, apps, OrbStack, zsh plugins, btop, eza, watchexec, git, git-extras, gnupg, pinentry-mac |
 | `lefthook.yml` | (used in place) | gitleaks pre-commit hook for this repo |
 
 Files are plain copies, not symlinks.
@@ -24,8 +26,11 @@ Files are plain copies, not symlinks.
 4. Copy the files into place:
    ```sh
    mkdir -p ~/.config/mise
+   mkdir -p ~/.config/git && mkdir -m 700 -p ~/.gnupg
    cp .zshrc .gitconfig .zprofile ~/
    cp .config/mise/config.toml ~/.config/mise/
+   cp .config/git/ignore ~/.config/git/
+   cp .gnupg/gpg-agent.conf ~/.gnupg/
    ```
 5. Install every tool in the mise config, then open a new shell:
    ```sh
@@ -43,6 +48,13 @@ Files are plain copies, not symlinks.
    gh extension install dlvhdr/gh-dash
    gh extension install seachicken/gh-poi
    gh extension install yusukebe/gh-markdown-preview
+   ```
+8. GPG signing key: generate one, then put its fingerprint in `~/.gitconfig` as `user.signingKey` (the committed value is the original machine's key), and upload it to GitHub:
+   ```sh
+   gpg --quick-generate-key "James Carr <james@raspberry.ai>" ed25519 sign 2y
+   gpg --list-secret-keys --keyid-format=long
+   gh auth refresh -h github.com -s write:gpg_key,read:gpg_key
+   gpg --armor --export <FINGERPRINT> | gh gpg-key add --title "$(scutil --get ComputerName) $(date +%Y)"
    ```
 
 ## Notes

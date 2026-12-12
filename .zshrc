@@ -75,6 +75,8 @@ ZSH_THEME=""
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
+# Keep zsh's native _git ahead of Homebrew git's _git; other brew completions still load
+fpath=(${fpath:#/opt/homebrew/share/zsh/site-functions} /opt/homebrew/share/zsh/site-functions)
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -116,3 +118,5 @@ alias ll='eza -l --git'
 alias lg='lazygit'
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+export GPG_TTY=$(tty)
+source /opt/homebrew/opt/git-extras/share/git-extras/git-extras-completion.zsh

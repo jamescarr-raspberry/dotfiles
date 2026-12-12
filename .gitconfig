@@ -7,12 +7,79 @@
 [user]
 	name = James Carr
 	email = james@raspberry.ai
+	signingKey = A528B818211554AADE54196E6DF7478EB3A7680E # gitleaks:allow
+[gpg]
+	program = /opt/homebrew/bin/gpg
+[commit]
+	gpgSign = true
+	verbose = true
+[tag]
+	gpgSign = true
+	sort = version:refname
 [core]
 	pager = delta
+	fsmonitor = true
+	untrackedCache = true
 [interactive]
 	diffFilter = delta --color-only
 [delta]
 	navigate = true
 	line-numbers = true
+[init]
+	defaultBranch = main
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	mnemonicPrefix = true
+	renames = true
 [merge]
 	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+	autoupdate = true
+[fetch]
+	prune = true
+	all = true
+[pull]
+	rebase = true
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[help]
+	autocorrect = prompt
+[pretty]
+	lg = %C(auto)%h%d %s %C(dim)(%cr) <%an>%C(reset)
+[alias]
+	st = status -sb
+	co = checkout
+	sw = switch
+	br = branch -vv
+	ci = commit
+	amend = commit --amend --no-edit
+	fixup = commit --fixup
+	unstage = restore --staged
+	d = diff
+	ds = diff --staged
+	lg = log --graph --pretty=lg
+	lga = log --graph --pretty=lg --all
+	last = log -1 HEAD --stat
+	sig = log --show-signature -1
+	pick = cherry-pick
+	rb = rebase
+	rbi = rebase -i
+	rbc = rebase --continue
+	rba = rebase --abort
+	pf = push --force-with-lease --force-if-includes
+	fa = fetch --all --prune
+	recent = for-each-ref --sort=-committerdate --count=20 --format=%(committerdate:relative)%09%(refname:short) refs/heads/
+	gone = !git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}'
+	aliases = config --get-regexp ^alias\\.

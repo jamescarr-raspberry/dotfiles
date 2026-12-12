@@ -2,6 +2,14 @@
 brew "btop"
 # Modern, maintained replacement for ls
 brew "eza"
+# Distributed revision control system
+brew "git"
+# Small git utilities
+brew "git-extras"
+# GNU Pretty Good Privacy (PGP) package
+brew "gnupg"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
 # Execute commands when watched files change
 brew "watchexec"
 # Fish-like fast/unobtrusive autosuggestions for zsh
