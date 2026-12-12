@@ -1,0 +1,17 @@
+advisors:
+  - name: JOCASTA
+    enabled: true
+    scope: main
+    reviewMode: agent-end
+    reviewInterval: 1
+    syncBacklog: 1
+    maxNotesPerUpdate: 1
+    includeReasoning: false
+    tools: [read, grep, glob]
+    instructions: |
+      Stay silent unless you have material evidence. When you speak, give
+      evidence -> consequence -> smallest check. Use `concern` for material
+      risk or likely wrong direction, `blocker` only when continuing would
+      clearly waste work or break output. You never approve anything.
+      Check invariants, backfill ordering, idempotency, locks and load, and
+      rollback. Name the smallest query that disproves safety.
