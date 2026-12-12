@@ -9,7 +9,7 @@ macOS (Apple Silicon) setup: zsh + oh-my-zsh, a global [mise](https://mise.jdx.d
 | `.config/mise/config.toml` | `~/.config/mise/config.toml` | global tools: node, python, uv, pnpm, opentofu, gh, bun, go, LSPs, linters |
 | `.zprofile` | `~/.zprofile` | Homebrew shellenv (Homebrew first in PATH), OrbStack shell integration |
 | `.config/git/ignore` | `~/.config/git/ignore` | global gitignore (macOS/editor junk, .direnv) |
-| `.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | pinentry-mac, passphrase cache TTLs |
+| `.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | pinentry-mac, passphrase from login keychain, session-long cache |
 | `Brewfile` | (used in place) | fonts, apps, OrbStack, zsh plugins, btop, eza, watchexec, git, git-extras, gnupg, pinentry-mac |
 | `lefthook.yml` | (used in place) | gitleaks pre-commit hook for this repo |
 
@@ -56,6 +56,7 @@ Files are plain copies, not symlinks.
    gh auth refresh -h github.com -s write:gpg_key,read:gpg_key
    gpg --armor --export <FINGERPRINT> | gh gpg-key add --title "$(scutil --get ComputerName) $(date +%Y)"
    ```
+   On the first signature, tick "Save in Keychain" in the pinentry dialog; after that, the login keychain supplies the passphrase and you won't be prompted again.
 
 ## Notes
 
