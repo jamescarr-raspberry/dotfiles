@@ -12,6 +12,7 @@ macOS (Apple Silicon) setup: zsh + oh-my-zsh, a global [mise](https://mise.jdx.d
 | `.gnupg/gpg-agent.conf` | `~/.gnupg/gpg-agent.conf` | pinentry-mac, passphrase from login keychain, session-long cache |
 | `Brewfile` | (used in place) | fonts, apps, OrbStack, zsh plugins, btop, eza, watchexec, git, git-extras, gnupg, pinentry-mac |
 | `lefthook.yml` | (used in place) | gitleaks pre-commit hook for this repo |
+| `mindspace/` | (used in place) | Mindspace advisor templates and worker recipes |
 
 Files are plain copies, not symlinks.
 
