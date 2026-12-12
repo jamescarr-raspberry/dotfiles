@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    gitleaks:
+      run: ~/.local/share/mise/shims/gitleaks git --pre-commit --staged --redact --no-banner
