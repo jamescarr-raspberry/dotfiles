@@ -1,4 +1,4 @@
-# incident (Handler, Paladin's original Tactical A.I.): chat playbook for the bot James scopes an incident to (default Jarvis)
+# incident (Handler, Paladin's original Tactical A.I.): chat playbook for the bot James scopes an incident to (default The Handler)
 
 1. Open one item "Incident <YYYY-MM-DD> <title>" with a timeline.
 2. Separate facts from hypotheses. Ask for the smallest evidence that distinguishes them.
